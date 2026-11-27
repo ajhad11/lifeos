@@ -1,0 +1,141 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ==========================================================================
+   LifeOS Design System Tokens
+   ========================================================================== */
+:root {
+  --bg-main: #f7f8fc;
+  --bg-sidebar: #ffffff;
+  --bg-card: #ffffff;
+  --bg-elevated: #f1f4fb;
+  --bg-muted: #eef1f8;
+
+  --text-main: #182033;
+  --text-secondary: #68738a;
+  --text-muted: #8a94a8;
+
+  --accent-primary: #6558e8;
+  --accent-primary-hover: #5648dc;
+  --accent-primary-soft: rgba(101, 88, 232, 0.12);
+  --accent-secondary: #1597b6;
+  --accent-secondary-soft: rgba(21, 151, 182, 0.12);
+
+  --border-subtle: #e3e8f2;
+  --border-strong: #cdd5e5;
+
+  --status-success: #16a34a;
+  --status-warning: #d97706;
+  --status-danger: #dc2626;
+  --status-info: #0284c7;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+
+  --shadow-card: 0 1px 3px rgba(24, 32, 51, 0.05), 0 8px 24px rgba(24, 32, 51, 0.04);
+  --shadow-glow: 0 0 0 1px rgba(101, 88, 232, 0.15), 0 12px 32px rgba(101, 88, 232, 0.12);
+}
+
+.dark {
+  --bg-main: #0b1020;
+  --bg-sidebar: #11182b;
+  --bg-card: #151e33;
+  --bg-elevated: #1b2640;
+  --bg-muted: #18223a;
+
+  --text-main: #f5f7ff;
+  --text-secondary: #a1abc0;
+  --text-muted: #76829c;
+
+  --accent-primary: #7567f8;
+  --accent-primary-hover: #8679fa;
+  --accent-primary-soft: rgba(117, 103, 248, 0.16);
+  --accent-secondary: #35b9d8;
+  --accent-secondary-soft: rgba(53, 185, 216, 0.15);
+
+  --border-subtle: #29344d;
+  --border-strong: #374566;
+
+  --status-success: #22c55e;
+  --status-warning: #f59e0b;
+  --status-danger: #ef4444;
+  --status-info: #38bdf8;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.25), 0 10px 30px rgba(4, 8, 20, 0.35);
+  --shadow-glow: 0 0 0 1px rgba(117, 103, 248, 0.28), 0 12px 36px rgba(117, 103, 248, 0.18);
+}
+
+@theme inline {
+  --color-background: var(--bg-main);
+  --color-sidebar: var(--bg-sidebar);
+  --color-card: var(--bg-card);
+  --color-elevated: var(--bg-elevated);
+  --color-muted: var(--bg-muted);
+
+  --color-foreground: var(--text-main);
+  --color-secondary-foreground: var(--text-secondary);
+  --color-muted-foreground: var(--text-muted);
+
+  --color-primary: var(--accent-primary);
+  --color-primary-hover: var(--accent-primary-hover);
+  --color-primary-soft: var(--accent-primary-soft);
+  --color-secondary: var(--accent-secondary);
+  --color-secondary-soft: var(--accent-secondary-soft);
+
+  --color-border: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+
+  --color-success: var(--status-success);
+  --color-warning: var(--status-warning);
+  --color-danger: var(--status-danger);
+  --color-info: var(--status-info);
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  * {
+    border-color: var(--border-subtle);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-strong);
+}
